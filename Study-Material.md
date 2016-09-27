@@ -71,3 +71,4 @@ http://tutorials.jenkov.com/java-util-concurrent/index.html
 
 - What is Race Condition in multithreading(http://javarevisited.blogspot.com/2012/02/what-is-race-condition-in.html)
 
+- Java 8 - http://www.journaldev.com/2389/java-8-features-with-examples
