@@ -50,16 +50,41 @@ Threads with higher priority are more important to a program and should be alloc
 
 1. Example : ThreadJoinExample.java and Join.java
 	
-**public void interrupt()** - Interrupts this thread, causing it to continue execution if it was blocked for any reason.
+**public void interrupt()** - 
+
+1. Interrupts this thread, causing it to continue execution if it was blocked for any reason.
+
+1. An interrupt is an indication to a thread that it should stop what it is doing and do something else. It's up to the programmer to decide exactly how a thread responds to an interrupt, but it is very common for the thread to terminate.
+
+1. The interrupt mechanism is implemented using an internal flag known as the interrupt status. Invoking Thread.interrupt sets this flag. When a thread checks for an interrupt by invoking the static method Thread.interrupted, interrupt status is cleared. The non-static Thread.isInterrupted, which is used by one thread to query the interrupt status of another, does not change the interrupt status flag.
+
+1. If any thread is in sleeping or waiting state (i.e. sleep() or wait() is invoked), calling the interrupt() method on the thread, breaks out the sleeping or waiting state throwing InterruptedException. If the thread is not in the sleeping or waiting state, calling the interrupt() method performs normal behaviour and doesn't interrupt the thread but sets the interrupt flag to true.
+
+1. The isInterrupted() method returns the interrupted flag either true or false. The static interrupted() method returns the interrupted flag afterthat it sets the flag to false if it is true.
+
+1. TestInterrupt.java
 
 **public final boolean isAlive()** - Returns true if the thread is alive, which is any time after the thread has been started but before it runs to completion.
 
 **public static void yield()** - 
+
 1. Causes the currently running thread to yield to any other threads of the same priority that are waiting to be scheduled.
 
-1. 
+1. ThreadYield.java
 
 **public static void sleep(long millisec)** - Causes the currently running thread to block for at least the specified number of milliseconds.
+
+1. Sleep always pause the current thread execution.
+
+1. The actual time thread sleeps before waking up and start execution depends on system timers and schedulers. 
+
+1. Thread sleep doesn’t lose any monitors or locks current thread has acquired.
+
+1. Any other thread can interrupt the current thread in sleep, in that case InterruptedException is thrown.
+
+1. Thread.sleep() interacts with the thread scheduler to put the current thread in wait state for specified period of time. Once the wait time is over, thread state is changed to runnable state and wait for the CPU for further execution. So the actual time that current thread sleep depends on the thread scheduler that is part of operating system.
+
+1. TestSleepWithLock.java
 
 **public static boolean holdsLock(Object x)** - Returns true if the current thread holds the lock on the given Object.
 
@@ -77,3 +102,13 @@ I would say practically never. Its behaviour isn't standardly defined and there 
 if you're trying to use only a portion of the CPU, you can do this in a more controllable way by estimating how much CPU the thread has used in its last chunk of processing, then sleeping for some amount of time to compensate
 
 if you're waiting for a process or resource to complete or become available, there are more efficient ways to accomplish this, such as by using join() to wait for another thread to complete, using the wait/notify mechanism to allow one thread to signal to another that a task is complete, or ideally by using one of the Java 5 concurrency constructs such as a Semaphore or blocking queue.
+
+
+### Difference
+
+1. **Yielding**: Literally, to 'yield' means to let go, to give up, to surrender. A yielding thread tells the operating system (or the virtual machine, or what not) it's willing to let other threads be scheduled in its stead. This indicates it's not doing something too critical. It's only a hint, though, and not guaranteed to have any effect.
+
+1. **Joining**: When multiple threads 'join' on some handle, or token, or entity, all of them wait until all other relevant threads have completed execution (entirely or upto their own corresponding join). That means a bunch of threads have all completed their tasks. Then each one of these threads can be scheduled to continue other work, being able to assume all those tasks are indeed complete. (Not to be confused with SQL Joins!)
+
+1. **Interruption**: Used by one thread to 'poke' another thread which is sleeping, or waiting, or joining - so that it is scheduled to continue running again, perhaps with an indication it has been interrupted. (Not to be confused with hardware interrupts!)
+
