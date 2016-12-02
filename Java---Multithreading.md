@@ -86,11 +86,11 @@ Threads with higher priority are more important to a program and should be alloc
 
 1. TestSleepWithLock.java
 
-**public static boolean holdsLock(Object x)** - Returns true if the current thread holds the lock on the given Object.
+**public static boolean holdsLock(Object x)** - Returns true if the current thread holds the lock on the given Object. Example TestHoldsLock.java
 
 **public static Thread currentThread()** - Returns a reference to the currently running thread, which is the thread that invokes this method.
 
-**public static void dumpStack()** - Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application.
+**public static void dumpStack()** - Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application. Example TestHoldsLock.java
 
 
 ### Notes
