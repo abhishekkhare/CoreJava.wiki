@@ -92,6 +92,12 @@ Threads with higher priority are more important to a program and should be alloc
 
 **public static void dumpStack()** - Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application. Example TestHoldsLock.java
 
+**_<u>Thread Methods<u>_**
+**void notify()**
+
+**void notifyAll()**
+
+**void wait()**
 
 ### Notes
 
@@ -112,3 +118,9 @@ if you're waiting for a process or resource to complete or become available, the
 
 1. **Interruption**: Used by one thread to 'poke' another thread which is sleeping, or waiting, or joining - so that it is scheduled to continue running again, perhaps with an indication it has been interrupted. (Not to be confused with hardware interrupts!)
 
+1. **Wait and Sleep**
+      * Main difference between wait and sleep is that wait() method release the acquired monitor when thread is waiting while Thread.sleep() method keeps the lock or monitor even if thread is waiting.
+      * Wait method in java should be called from synchronized method or block while there is no such requirement for sleep() method.
+      * Another difference is Thread.sleep() method is a static method and applies on current thread, while wait() is an instance specific method and can get out of wait only if some other thread calls notify method on same object.
+      * In case of sleep, sleeping thread immediately goes to Runnable state after waking up while in case of wait, waiting thread first acquires the lock and then goes into Runnable state.
+      * if you require a specified second of pause use sleep() method or if you want to implement inter-thread communication use wait method.
