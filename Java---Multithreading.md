@@ -97,7 +97,13 @@ Threads with higher priority are more important to a program and should be alloc
 
 **void notifyAll()**
 
-**void wait()**
+**void wait()** 
+
+1. Causes current thread to wait until another thread invokes the notify() method or the notifyAll() method for this object.
+
+1. The current thread must own this object's monitor. The thread releases ownership of this monitor and waits until another thread notifies threads waiting on this object's monitor to wake up either through a call to the notify method or the notifyAll method. The thread then waits until it can re-obtain ownership of the monitor and resumes execution.
+
+1. It will throw the foll
 
 ### Notes
 
