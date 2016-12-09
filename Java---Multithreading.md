@@ -144,3 +144,8 @@ if you're waiting for a process or resource to complete or become available, the
       * Another difference is Thread.sleep() method is a static method and applies on current thread, while wait() is an instance specific method and can get out of wait only if some other thread calls notify method on same object.
       * In case of sleep, sleeping thread immediately goes to Runnable state after waking up while in case of wait, waiting thread first acquires the lock and then goes into Runnable state.
       * if you require a specified second of pause use sleep() method or if you want to implement inter-thread communication use wait method.
+
+
+1. **Produce & Consumer** Example - ProducerConsumerPattern.java, Producer.java, Consumer1.java and Consumer2.java.
+
+     * The producer and the consumer, who share a common, fixed-size buffer used as a queue. The producer’s job is to generate a piece of data, put it into the buffer and start again. At the same time, the consumer is consuming the data (i.e., removing it from the buffer) one piece at a time. The problem is to make sure that the producer won’t try to add data into the buffer if it’s full and that the consumer won’t try to remove data from an empty buffer. Producer doesn't need to know about who is consumer or how many consumers are there. Same is true with Consumer. Producer and Consumer can work with different speed. There is no risk of Consumer consuming half-baked item. In fact by monitoring consumer speed one can introduce more consumer for better utilization. Separating producer and Consumer functionality result in more clean, readable and manageable code.
