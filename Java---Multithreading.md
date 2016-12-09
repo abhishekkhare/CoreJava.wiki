@@ -92,7 +92,7 @@ Threads with higher priority are more important to a program and should be alloc
 
 **public static void dumpStack()** - Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application. Example TestHoldsLock.java
 
-**_<u>Thread Methods<u>_** Example WaitAndNotify.java
+**_<u>Object Methods<u>_** Example WaitAndNotify.java
 
 **void notify()**
 
