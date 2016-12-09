@@ -92,10 +92,21 @@ Threads with higher priority are more important to a program and should be alloc
 
 **public static void dumpStack()** - Prints the stack trace for the currently running thread, which is useful when debugging a multithreaded application. Example TestHoldsLock.java
 
-**_<u>Thread Methods<u>_**
+**_<u>Thread Methods<u>_** Example WaitAndNotify.java
+
 **void notify()**
 
+1. Wakes up a single thread that is waiting on this object's monitor.
+
+1. This method should only be called by a thread that is the owner of this object's monitor.
+
+1. The awakened thread will not be able to proceed until the current thread relinquishes the lock on this object. 
+
+1. Throws IllegalMonitorStateException --if the current thread is not the owner of this object's monitor.
+
 **void notifyAll()**
+
+1. Same as notify, but it wakes up all threads that are waiting on this object's monitor. 
 
 **void wait()** 
 
@@ -108,7 +119,6 @@ Threads with higher priority are more important to a program and should be alloc
 
      * InterruptedException -- if another thread has interrupted the current thread. The interrupted status of the current thread is cleared when this exception is thrown.
 
-1. Example WaitAndNotify.java
 ### Notes
 
 **When to use yield()?**
