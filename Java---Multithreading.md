@@ -103,8 +103,12 @@ Threads with higher priority are more important to a program and should be alloc
 
 1. The current thread must own this object's monitor. The thread releases ownership of this monitor and waits until another thread notifies threads waiting on this object's monitor to wake up either through a call to the notify method or the notifyAll method. The thread then waits until it can re-obtain ownership of the monitor and resumes execution.
 
-1. It will throw the foll
+1. It will throw the following runtime exceptions:
+     * IllegalMonitorStateException -- if the current thread is not the owner of the object's monitor.
 
+     * InterruptedException -- if another thread has interrupted the current thread. The interrupted status of the current thread is cleared when this exception is thrown.
+
+1. Example WaitAndNotify.java
 ### Notes
 
 **When to use yield()?**
