@@ -149,3 +149,7 @@ if you're waiting for a process or resource to complete or become available, the
 1. **Produce & Consumer** Example - ProducerConsumerPattern.java, Producer.java, Consumer1.java and Consumer2.java.
 
      * The producer and the consumer, who share a common, fixed-size buffer used as a queue. The producer’s job is to generate a piece of data, put it into the buffer and start again. At the same time, the consumer is consuming the data (i.e., removing it from the buffer) one piece at a time. The problem is to make sure that the producer won’t try to add data into the buffer if it’s full and that the consumer won’t try to remove data from an empty buffer. Producer doesn't need to know about who is consumer or how many consumers are there. Same is true with Consumer. Producer and Consumer can work with different speed. There is no risk of Consumer consuming half-baked item. In fact by monitoring consumer speed one can introduce more consumer for better utilization. Separating producer and Consumer functionality result in more clean, readable and manageable code.
+
+    * BlockingQueue interface from Java provides an easy way to handle Producer-Consumer problem.
+
+1. Other examples - DeadLockDemo.java, DeadLockFixed.java, FairLock.java, Lock.java, TestRunnableThread.java, TestThread.java, ThreadLocalExample.java, ThreadLocalTest.java, WaitAndSleep.java
