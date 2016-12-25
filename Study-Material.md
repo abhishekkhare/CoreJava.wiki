@@ -1,6 +1,6 @@
 Welcome to the CoreJava wiki!
 
-**Main Topics -  OOPS, Java Memory Model, Java Architecture, Collections and Generic, Concurrency, Java 8, Design Pattern and Algorithm. **
+***Main Topics -  OOPS, Java Memory Model, Java Architecture, Collections and Generic, Concurrency, Java 8, Design Pattern and Algorithm. ***
 
 OOPS
 Encapsulation, Abstraction,Association, Aggregation, Composition, Polymorphism, Inheritance, Generalization and Specialization, Cohesion and Coupling.
