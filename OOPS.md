@@ -51,7 +51,11 @@
 
 # Object Oriented Design Principles.
 
-1. 
+1. Objects should do what their names indicate.
+2. Each object should represent a single concept.
+3. Unused property are a dead giveaway - If your object has no value or null properties often, your object is doing more than one job.
+4. Encapsulation allows you to group your application into logical parts.
+
 
  
 
