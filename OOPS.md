@@ -44,6 +44,10 @@
       *  a house is composed of one or more rooms. If the house is destroyed, all the rooms that are part of the house are also destroyed as they cannot exist by themselves.
       * Human and Heart. A human needs heart to live and a heart needs a Human body to survive. In other words when the classes (entities) are dependent on each other and their life span are same (if one dies then another one too) then its a composition.
       * Car and Engine.
+1. **Generalization** - Generalization is a bottom-up design process. It is the process of extracting common features from two or more classes, and combining them into a generalized superclass. Common features can be attributes, associations, or methods.Finally we can say, a superclass is a generalization of its subclass(es).
+1. **Specialization** - Specialization is a top-down design process. A subclass is a Specialization of its super class.
+1. **Cohesion and Coupling** - Cohesion and Coupling deal with the quality of an OO design. Generally, good OO design should be loosely coupled and highly cohesive. Coupling is the degree to which one class knows about another class. Let us consider two classes class A and class B. If class A knows class B through its interface only i.e it interacts with class B through its API then class A and class B are said to be loosely coupled. If on the other hand class A apart from interacting class B by means of its interface also interacts through the non-interface stuff of class B then they are said to be tightly  coupled. Cohesion is used to indicate the degree to which a class has a single, well-focused purpose. Coupling is all about how classes interact with each other, on the other hand cohesion focuses on how single class is designed. Higher the cohesiveness of the class, better is the OO design.
+
 
  
 
