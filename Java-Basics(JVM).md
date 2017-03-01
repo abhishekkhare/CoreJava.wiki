@@ -27,3 +27,13 @@
 
 **Java API:** Application Program Interface.
 
+
+**Garbage Collection**
+
+**Class Loaders**
+
+1. Boot Strap or System Class Loader:Boot strap is responsible to load the java API classes  written  by the sun developers. It is responsible to load Jdk’s internal classes.
+2. User defined Class Loader: 
+
+
+**Heap and Stack**
