@@ -37,50 +37,34 @@ When a class loader is requested for class load, it checks whether or not the cl
 ## Runtime Data Areas
 ![](http://www.cubrid.org/files/attach/images/220547/468/290/runtime-data-access-configuration.png)
 
+Runtime Data Areas are the memory areas assigned when the JVM program runs on the OS. The runtime data areas can be divided into 6 areas. Of the six, one PC Register, JVM Stack, and Native Method Stack are created for one thread. Heap, Method Area, and Runtime Constant Pool are shared by all threads.
+
+* **PC register:** One PC (Program Counter) register exists for one thread, and is created when the thread starts. PC register has the address of a JVM instruction being executed now.
+
+* **JVM stack:** One JVM stack exists for one thread, and is created when the thread starts. It is a stack that saves the struct (Stack Frame). The JVM just pushes or pops the stack frame to the JVM stack. If any exception occurs, each line of the stack trace shown as a method such as printStackTrace() expresses one stack frame.
+
+![](http://www.cubrid.org/files/attach/images/220547/468/290/jvm-stack-configuration.png)
+* **Native method stack:** A stack for native code written in a language other than Java. In other words, it is a stack used to execute C/C++ codes invoked through JNI (Java Native Interface). According to the language, a C stack or C++ stack is created.
+* **Method area:** The method area is shared by all threads, created when the JVM starts. It stores runtime constant pool, field and method information, static variable, and method bytecode for each of the classes and interfaces read by the JVM. The method area can be implemented in various formats by JVM vendor. Oracle Hotspot JVM calls it Permanent Area or Permanent Generation (PermGen). The garbage collection for the method area is optional for each JVM vendor.
+* **Runtime constant pool:** An area that corresponds to the constant_pool table in the class file format. This area is included in the method area; however, it plays the most core role in JVM operation. Therefore, the JVM specification separately describes its importance. As well as the constant of each class and interface, it contains all references for methods and fields. In short, when a method or field is referred to, the JVM searches the actual address of the method or field on the memory by using the runtime constant pool.
+* **Heap:** A space that stores instances or objects, and is a target of garbage collection. This space is most frequently mentioned when discussing issues such as JVM performance. JVM vendors can determine how to configure the heap or not to collect garbage.
+
+## Execution Engine
+
+The bytecode that is assigned to the runtime data areas in the JVM via class loader is executed by the execution engine. The execution engine reads the Java Bytecode in the unit of instruction. It is like a CPU executing the machine command one by one. Each command of the bytecode consists of a 1-byte OpCode and additional Operand. The execution engine gets one OpCode and execute task with the Operand, and then executes the next OpCode.
+
+But the Java Bytecode is written in a language that a human can understand, rather than in the language that the machine directly executes. Therefore, the execution engine must change the bytecode to the language that can be executed by the machine in the JVM. The bytecode can be changed to the suitable language in one of two ways.
+
+* **Interpreter:** Reads, interprets and executes the bytecode instructions one by one. As it interprets and executes instructions one by one, it can quickly interpret one bytecode, but slowly executes the interpreted result. This is the disadvantage of the interpret language. The 'language' called Bytecode basically runs like an interpreter.
+
+* **JIT (Just-In-Time) compiler:** The JIT compiler has been introduced to compensate for the disadvantages of the interpreter. The execution engine runs as an interpreter first, and at the appropriate time, the JIT compiler compiles the entire bytecode to change it to native code. After that, the execution engine no longer interprets the method, but directly executes using native code. Execution in native code is much faster than interpreting instructions one by one. The compiled code can be executed quickly since the native code is stored in the cache. 
+
+However, it takes more time for JIT compiler to compile the code than for the interpreter to interpret the code one by one. Therefore, if the code is to be executed just once, it is better to interpret it instead of compiling. Therefore, the JVMs that use the JIT compiler internally check how frequently the method is executed and compile the method only when the frequency is higher than a certain level.
+
+![](http://www.cubrid.org/files/attach/images/220547/468/290/java-compiler-and-jit-compiler.png)
+How the execution engine runs is not defined in the JVM specifications. Therefore, JVM vendors improve their execution engines using various techniques, and introduce various types of JIT compilers. 
 
 
-
-
-
-**Java platform has two components** JVM and Java API
-
-**JVM ( Java Virtual Machine ):** It is a software that cam be ported onto various hardware platforms. And converts Byte codes into machine level language.   
-
-* Java Source Code(.java file) --> Java Compiler(javac/JIT) --> ByteCode(.class file).
-
-* A JVM converts bytecode into machine level language.
-
-* A jvm is a runtime environment used to run bytecode generated form the source code.
-
-* The class file is loaded,converted into machine language and run in the JVM. Each platform has its own kind of JVM. 
-
-1. **Class loader** : Loads the class files
-2. **Class Method Area** : All the methods and method data are stored.
-3. **HEAP**: All the OBJECTS are stored here.
-4. **STACK**: Java stack stores frames, it holds local variables and partial results and plays a part in method invocation and return values.
-5. **PC (Program Counter )Register**: Contains address of JVM instructions currently being executed.
-6. **Native Method Stack** : All native methods used in application.
-7. **Execution Engine** :
- 
-      * A Virtual processor
-      * Interpreter ( Reads bytecode streams then executed instruction )
-      * JIT Complier (Just In Time)
-
-**JIT Compiler** : A JIT (Just In Time) Compiler is used to improve the performance. A JIT – Compiler compiles  parts of byte code that have similar functionality at the same time, and hence reduces the time needed.
-
-
-**Java API:** Application Program Interface.
-
-
-**Garbage Collection**
-
-**Class Loaders**
-
-1. Boot Strap or System Class Loader:Boot strap is responsible to load the java API classes  written  by the sun developers. It is responsible to load Jdk’s internal classes.
-2. User defined Class Loader: 
-
-
-**Heap and Stack**
 
 
 **What happens at Object Creation Time**
