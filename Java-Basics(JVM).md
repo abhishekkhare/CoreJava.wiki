@@ -37,3 +37,8 @@
 
 
 **Heap and Stack**
+
+
+**What happens at Object Creation Time**
+
+**What happens atClass Loading Time**
