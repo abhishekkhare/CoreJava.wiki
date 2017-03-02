@@ -28,13 +28,7 @@ The ordering of the Stream relies on the underlying collection just like an Iter
 
 1. **Concurrency API improvements**
 
-1. **Java IO improvements**
-
-1. **Miscellaneous Core API improvements**
-
-1. **Parallel operations**
-
-1. **Java + JavaScript = ❤**
+1. **Optional**
 
 1. **Concurrent accumulators**
 
