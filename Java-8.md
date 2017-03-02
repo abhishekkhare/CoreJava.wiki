@@ -24,6 +24,7 @@ The ordering of the Stream relies on the underlying collection just like an Iter
 --> removeIf(Predicate filter) To remove all of the elements of this collection that satisfy the given predicate. Valid only for a list.<BR>
 --> spliterator() Spliterator can be used to split given element set into multiple sets so that we can perform some kind of operations/calculations on each set in different threads independently, possibly taking advantage of parallelism. It is designed as parallel analogue of Iterator. The method returning Spliterator instance that can be used to traverse elements sequentially or parallel.<BR>
 --> replaceAll(), compute(), merge()<BR>
+--> See Example **Java8CollectionsAPI.java** 
 
 1. **Concurrency API improvements**
 
