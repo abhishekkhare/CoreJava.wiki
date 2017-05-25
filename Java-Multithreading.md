@@ -153,3 +153,6 @@ if you're waiting for a process or resource to complete or become available, the
     * BlockingQueue interface from Java provides an easy way to handle Producer-Consumer problem.
 
 1. Other examples - DeadLockDemo.java, DeadLockFixed.java, FairLock.java, Lock.java, TestRunnableThread.java, TestThread.java, ThreadLocalExample.java, ThreadLocalTest.java, WaitAndSleep.java
+
+- **java.util.concurrent.atomic provides thread safety by using volatile instance variable and not by synchronizing.**
+- 
