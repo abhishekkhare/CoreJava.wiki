@@ -27,7 +27,7 @@ Other Links
 - [Java Point](https://www.javatpoint.com/multithreading-in-java)
 - [Java World](http://www.javaworld.com/article/2077138/java-concurrency/introduction-to-java-threads.html)
 - [Java 8 Concurrency](http://winterbe.com/posts/2015/04/07/java8-concurrency-tutorial-thread-executor-examples/)
-- [vogella](http://www.vogella.com/tutorials/JavaConcurrency/article.html)
+- [Vogella](http://www.vogella.com/tutorials/JavaConcurrency/article.html)
 - [Journaldev](http://www.journaldev.com/1079/multithreading-in-java)
 - [Java Beginners](http://javabeginnerstutorial.com/core-java-tutorial/java-thread-tutorial/)
 - [Wideskills](http://www.wideskills.com/java-tutorial/java-threads-tutorial)
