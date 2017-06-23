@@ -18,5 +18,5 @@
 * Java Garbage Collection is the process to identify and remove the unused objects from the memory and free space to be allocated to objects created in the future processing. One of the best feature of java programming language is the automatic garbage collection
 * Garbage Collector is the program running in the background that looks into all the objects in the memory and find out objects that are not referenced by any part of the program. All these unreferenced objects are deleted and space is reclaimed for allocation to other objects.
 
-
+[Java Memory Model(Threads)](http://tutorials.jenkov.com/java-concurrency/java-memory-model.html)
 
