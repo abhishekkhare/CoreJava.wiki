@@ -82,9 +82,33 @@
 - [Lock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Lock.html)
 - [ReentrantLock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/ReentrantLock.html)
 
+### Semaphores
+- A Semaphore is a thread synchronization construct that can be used either to send signals between threads to avoid missed signals, or to guard a critical section like you would with a lock. Semaphores are often used to restrict the number of threads than can access some (physical or logical) resource.
+- com.edu.abhi.concurrency.threads.semaphore
 
+### Blocking Queues
+- A blocking queue is a queue that blocks when you try to dequeue from it and the queue is empty, or if you try to enqueue items to it and the queue is already full. A thread trying to dequeue from an empty queue is blocked until some other thread inserts an item into the queue. A thread trying to enqueue an item in a full queue is blocked until some other thread makes space in the queue, either by dequeuing one or more items or clearing the queue completely.
+- The java.util.concurrent package has the following implementations of the BlockingQueue interface (in Java 6):
+                    * ArrayBlockingQueue
+                    * DelayQueue
+                    * LinkedBlockingQueue
+                    * PriorityBlockingQueue
+                    * SynchronousQueue
+- com.edu.abhi.concurrency.threads.blockingQueue
 
+### Thread Pools
+- Thread Pools are useful when you need to limit the number of threads running in your application at the same time. There is a performance overhead associated with starting a new thread, and each thread is also allocated some memory for its stack etc. Instead of starting a new thread for every task to execute concurrently, the task can be passed to a thread pool. As soon as the pool has any idle threads the task is assigned to one of them and executed. Internally the tasks are inserted into a Blocking Queue which the threads in the pool are dequeuing from. When a new task is inserted into the queue one of the idle threads will dequeue it successfully and execute it. The rest of the idle threads in the pool will be blocked waiting to dequeue tasks.
+- 
+- com.edu.abhi.concurrency.threads.pools
 
+### Non-blocking vs Blocking Algorithms
+The main difference between blocking and non-blocking algorithms lies in the second step of their behaviour as described in the above two sections. In other words, the difference lies in what the blocking and non-blocking algorithms do when the requested action cannot be performed:
+
+Blocking algorithms block the thread until the requested action can be performed. Non-blocking algorithms notify the thread requesting the action that the action cannot be performed.
+
+With a blocking algorithm a thread may become blocked until it is possible to perform the requested action. Usually it will be the actions of another thread that makes it possible for the first thread to perform the requested action. If for some reason that other thread is suspended (blocked) somewhere else in the application, and thus cannot perform the action that makes the first thread's requested action possible, the first thread remains blocked - either indefinitely, or until the other thread finally performs the necessary action.
+
+For instance, if a thread tries to insert an element into a full BlockingQueue the thread will block until another thread has taken an element from the BlockingQueue. If for some reason the thread that is supposed to take elements from the BlockingQueue is blocked (suspended) somewhere else in the application, the thread trying to insert the new element remains blocked - either indefinitely, or until the thread taking elements finally takes an element from the BlockingQueue.
 
 [Java concurrency](http://www.vogella.com/tutorials/JavaConcurrency/article.html)
 
@@ -100,3 +124,4 @@ Other Links
 - [Java Beginners](http://javabeginnerstutorial.com/core-java-tutorial/java-thread-tutorial/)
 - [Wideskills](http://www.wideskills.com/java-tutorial/java-threads-tutorial)
 - Thread Dumps.
+- [Amdahl's Law](http://tutorials.jenkov.com/java-concurrency/amdahls-law.html)
