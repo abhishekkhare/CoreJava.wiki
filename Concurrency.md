@@ -118,6 +118,12 @@ With a blocking algorithm a thread may become blocked until it is possible to pe
 
 For instance, if a thread tries to insert an element into a full BlockingQueue the thread will block until another thread has taken an element from the BlockingQueue. If for some reason the thread that is supposed to take elements from the BlockingQueue is blocked (suspended) somewhere else in the application, the thread trying to insert the new element remains blocked - either indefinitely, or until the thread taking elements finally takes an element from the BlockingQueue.
 
+**Amdahl's law** can be used to calculate how much a computation can be sped up by running part of it in parallel.
+
+### java.util.concurrent - Java Concurrency Utilities
+
+
+
 [Java concurrency](http://www.vogella.com/tutorials/JavaConcurrency/article.html)
 
 ***Difference between Callable and Runnable interface.***
