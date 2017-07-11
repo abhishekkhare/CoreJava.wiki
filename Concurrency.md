@@ -82,6 +82,23 @@
 - [Lock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/Lock.html)
 - [ReentrantLock](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/ReentrantLock.html)
 
+**Main Differences Between Locks and Synchronized Blocks**
+
+- A synchronized block makes no guarantees about the sequence in which threads waiting to entering it are granted access.
+- You cannot pass any parameters to the entry of a synchronized block. Thus, having a timeout trying to get access to a synchronized block is not possible.
+- The synchronized block must be fully contained within a single method. A Lock can have it's calls to lock() and unlock() in separate methods.
+
+**Read Write Lock**
+A java.util.concurrent.locks.ReadWriteLock is an advanced thread lock mechanism. It allows multiple threads to read a certain resource, but only one to write it, at a time.The idea is, that multiple threads can read from a shared resource without causing concurrency errors. The concurrency errors first occur when reads and writes to a shared resource occur concurrently, or if multiple writes take place concurrently.
+
+The rules by which a thread is allowed to lock the ReadWriteLock either for reading or writing the guarded resource, are as follows:
+
+**Read Lock*** : If no threads have locked the ReadWriteLock for writing, and no thread have requested a write lock (but not yet obtained it). Thus, multiple threads can lock the lock for reading.
+
+**Write Lock** : If no threads are reading or writing. Thus, only one thread at a time can lock the lock for writing.
+
+
+
 ### Semaphores
 - A Semaphore is a thread synchronization construct that can be used either to send signals between threads to avoid missed signals, or to guard a critical section like you would with a lock. Semaphores are often used to restrict the number of threads than can access some (physical or logical) resource.
 - com.edu.abhi.concurrency.threads.semaphore
@@ -139,3 +156,4 @@ Other Links
 - [Wideskills](http://www.wideskills.com/java-tutorial/java-threads-tutorial)
 - Thread Dumps.
 - [Amdahl's Law](http://tutorials.jenkov.com/java-concurrency/amdahls-law.html)
+- [When to use ForkJoinPool vs ExecutorService](http://www.javaworld.com/article/2078440/enterprise-java/java-tip-when-to-use-forkjoinpool-vs-executorservice.html)
