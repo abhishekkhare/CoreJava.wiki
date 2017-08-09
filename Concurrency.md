@@ -120,7 +120,7 @@ The rules by which a thread is allowed to lock the ReadWriteLock either for read
 
 ### Thread Pools
 - Thread Pools are useful when you need to limit the number of threads running in your application at the same time. There is a performance overhead associated with starting a new thread, and each thread is also allocated some memory for its stack etc. Instead of starting a new thread for every task to execute concurrently, the task can be passed to a thread pool. As soon as the pool has any idle threads the task is assigned to one of them and executed. Internally the tasks are inserted into a Blocking Queue which the threads in the pool are dequeuing from. When a new task is inserted into the queue one of the idle threads will dequeue it successfully and execute it. The rest of the idle threads in the pool will be blocked waiting to dequeue tasks.
-- 
+- Thread pools manage a pool of worker threads. The thread pools contains a work queue which holds tasks waiting to get executed.
 - com.edu.abhi.concurrency.threads.pools
 
 ### Non-blocking vs Blocking Algorithms
@@ -132,7 +132,24 @@ With a blocking algorithm a thread may become blocked until it is possible to pe
 
 For instance, if a thread tries to insert an element into a full BlockingQueue the thread will block until another thread has taken an element from the BlockingQueue. If for some reason the thread that is supposed to take elements from the BlockingQueue is blocked (suspended) somewhere else in the application, the thread trying to insert the new element remains blocked - either indefinitely, or until the thread taking elements finally takes an element from the BlockingQueue.
 
+###Defensive Copies 
+- You must protect your classes from calling code. Assume that calling code will do its best to change your data in a way you didn’t expect it. While this is especially true in case of immutable data it is also true for non-immutable data which you still not expect that this data is changed outside your class. To protect your class against that you should copy data you receive and only return copies of data to calling code.
+- com.edu.abhi.concurrency.DefensiveCopySample
+
 **Amdahl's law** can be used to calculate how much a computation can be sped up by running part of it in parallel.
+
+### Executor Framework
+- The Concurrency API introduces the concept of an ExecutorService as a higher level replacement for working with threads directly. Executors are capable of running asynchronous tasks and typically manage a pool of threads, so we don't have to create new threads manually. All threads of the internal pool will be reused under the hood for revenant tasks, so we can run as many concurrent tasks as we want throughout the life-cycle of our application with a single executor service. The class Executors provides convenient factory methods for creating different kinds of executor services.
+- Executors have to be stopped explicitly - otherwise they keep listening for new tasks. An ExecutorService provides two methods for that purpose: shutdown() waits for currently running tasks to finish while shutdownNow() interrupts all running tasks and shut the executor down immediately. The executor shuts down softly by waiting a certain amount of time for termination of currently running tasks. After a maximum of five seconds the executor finally shuts down by interrupting all running tasks.
+- com.edu.abhi.concurrency.executors
+
+### Callables and Futures
+- In addition to Runnable executors support another kind of task named Callable. Callables are functional interfaces just like runnables but instead of being void they return a value.
+- Callables can be submitted to executor services just like runnables. But what about the callables result? Since submit() doesn't wait until the task completes, the executor service cannot return the result of the callable directly. Instead the executor returns a special result of type Future which can be used to retrieve the actual result at a later point in time.
+- After submitting the callable to the executor we first check if the future has already been finished execution via isDone()
+- Calling the method get() blocks the current thread and waits until the callable completes before returning the actual result.
+
+
 
 ### java.util.concurrent - Java Concurrency Utilities
 
