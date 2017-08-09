@@ -148,6 +148,8 @@ For instance, if a thread tries to insert an element into a full BlockingQueue t
 - Callables can be submitted to executor services just like runnables. But what about the callables result? Since submit() doesn't wait until the task completes, the executor service cannot return the result of the callable directly. Instead the executor returns a special result of type Future which can be used to retrieve the actual result at a later point in time.
 - After submitting the callable to the executor we first check if the future has already been finished execution via isDone()
 - Calling the method get() blocks the current thread and waits until the callable completes before returning the actual result.
+- **InvokeAll** - Executors support batch submitting of multiple callables at once via invokeAll(). This method accepts a collection of callables and returns a list of futures.
+- **InvokeAny** - Another way of batch-submitting callables is the method invokeAny() which works slightly different to invokeAll(). Instead of returning future objects this method blocks until the first callable terminates and returns the result of that callable.
 
 
 
