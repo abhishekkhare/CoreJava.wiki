@@ -10,6 +10,14 @@
 
 **Facade** - A facade is an object that provides a simplified interface to a larger body of code.
 
+**Factory** - A creational pattern that uses factory methods to deal with the problem of creating objects without having to specify the exact class of the object that will be created.
+
+**Abstract Factory** - The essence of the Abstract Factory Pattern is to "Provide an interface for creating families of related or dependent objects without specifying their concrete classes.
+**Decorator**
+
+**Observer**
+
+**Strategy** - 
 
 ### Must Remember
 
