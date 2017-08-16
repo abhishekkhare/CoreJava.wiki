@@ -6,7 +6,7 @@ The JRE is composed of the Java API and the JVM. The role of the JVM is to read 
 
 ## JVM Structure
 
-![](http://www.cubrid.org/files/attach/images/220547/468/290/java-code-execution-process.png)
+![](http://www.cubrid.org/files/attach/images/1750/751/001/b94d4a812724c780250e0aa47711e40e.png)
 
 A class loader loads the compiled Java Bytecode to the Runtime Data Areas, and the execution engine executes the Java Bytecode.
 
@@ -23,7 +23,7 @@ Java provides a dynamic load feature; it loads and links the class when it refer
 
 Each class loader has its namespace that stores the loaded classes. When a class loader loads a class, it searches the class based on FQCN (Fully Qualified Class Name) stored in the namespace to check whether or not the class has been already loaded. Even if the class has an identical FQCN but a different namespace, it is regarded as a different class. A different namespace means that the class has been loaded by another class loader.
 
-![](http://www.cubrid.org/files/attach/images/220547/468/290/class-loader-delegation-model.png)
+![](http://www.cubrid.org/files/attach/images/1750/751/001/0cc04fbe3891ad4f4c4e8d7bb1052e8a.png)
 When a class loader is requested for class load, it checks whether or not the class exists in the class loader cache, the parent class loader, and itself, in the order listed. In short, it checks whether or not the class has been loaded in the class loader cache. If not, it checks the parent class loader. If the class is not found in the bootstrap class loader, the requested class loader searches for the class in the file system.
 
 * **Bootstrap class loader:** This is created when running the JVM. It loads Java APIs, including object classes. Unlike other class loaders, it is implemented in native code instead of Java.
@@ -60,7 +60,7 @@ We can use javap utility to decompile the class – then we can see if the requi
 
 ## Runtime Data Areas
 
-![](http://www.cubrid.org/files/attach/images/220547/468/290/runtime-data-access-configuration.png)
+![](http://www.cubrid.org/files/attach/images/1750/751/001/62708f0fa456f6c70661446194ae4fd2.png)
 
 Runtime Data Areas are the memory areas assigned when the JVM program runs on the OS. The runtime data areas can be divided into 6 areas. Of the six, one PC Register, JVM Stack, and Native Method Stack are created for one thread. Heap, Method Area, and Runtime Constant Pool are shared by all threads.
 
@@ -68,7 +68,7 @@ Runtime Data Areas are the memory areas assigned when the JVM program runs on th
 
 * **JVM stack:** One JVM stack exists for one thread, and is created when the thread starts. It is a stack that saves the struct (Stack Frame). The JVM just pushes or pops the stack frame to the JVM stack. If any exception occurs, each line of the stack trace shown as a method such as printStackTrace() expresses one stack frame.
 
-![](http://www.cubrid.org/files/attach/images/220547/468/290/jvm-stack-configuration.png)
+![](http://www.cubrid.org/files/attach/images/1750/751/001/12e67f793e0b88cc6fe46d8085e8c326.png)
 * **Native method stack:** A stack for native code written in a language other than Java. In other words, it is a stack used to execute C/C++ codes invoked through JNI (Java Native Interface). According to the language, a C stack or C++ stack is created.
 * **Method area:** The method area is shared by all threads, created when the JVM starts. It stores runtime constant pool, field and method information, static variable, and method bytecode for each of the classes and interfaces read by the JVM. The method area can be implemented in various formats by JVM vendor. Oracle Hotspot JVM calls it Permanent Area or Permanent Generation (PermGen). The garbage collection for the method area is optional for each JVM vendor.
 * **Runtime constant pool:** An area that corresponds to the constant_pool table in the class file format. This area is included in the method area; however, it plays the most core role in JVM operation. Therefore, the JVM specification separately describes its importance. As well as the constant of each class and interface, it contains all references for methods and fields. In short, when a method or field is referred to, the JVM searches the actual address of the method or field on the memory by using the runtime constant pool.
@@ -86,7 +86,7 @@ But the Java Bytecode is written in a language that a human can understand, rath
 
 However, it takes more time for JIT compiler to compile the code than for the interpreter to interpret the code one by one. Therefore, if the code is to be executed just once, it is better to interpret it instead of compiling. Therefore, the JVMs that use the JIT compiler internally check how frequently the method is executed and compile the method only when the frequency is higher than a certain level.
 
-![](http://www.cubrid.org/files/attach/images/220547/468/290/java-compiler-and-jit-compiler.png)
+![](http://www.cubrid.org/files/attach/images/1750/751/001/9a0b4b89f0e07fdb147356562d29a4b4.png)
 How the execution engine runs is not defined in the JVM specifications. Therefore, JVM vendors improve their execution engines using various techniques, and introduce various types of JIT compilers. 
 
 
