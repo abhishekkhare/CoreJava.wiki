@@ -4,33 +4,24 @@ In computer science, functional programming is a programming paradigm—a style 
 ### Class Loader
 
 - [CL1](https://zeroturnaround.com/rebellabs/rebel-labs-tutorial-do-you-really-get-classloaders/2/)
-- **Class Loader Errors:**
+- [CL2](https://zeroturnaround.com/rebellabs/rebel-labs-tutorial-do-you-really-get-classloaders/6/)
+- A common reason for same classes present in more than one classloader is when different versions of the same library is bundled in different places–e.g. the application server and the web application. This typically happens with de facto standard libraries like log4j or hibernate. In that case the solution is either unbundling the library from the web application or taking painstaking care to avoid using the classes from the parent classloader.
 
-         * <b>No class found</b>
+- ClassNotFoundException is an exception that occurs when you try to load a class at run time using Class.forName() or loadClass() methods and mentioned classes are not found in the classpath.
 
-                  * ClassNotFoundException
-                  * NoClassDefFoundError
+- NoClassDefFoundError is an error that occurs when a particular class is present at compile time, but was missing at run time.
 
-IDE class lookup (Ctrl+Shift+T in Eclipse)
-find *.jar -exec jar -tf ‘{}’\; | grep MyClass
-URLClassLoader.getUrls() Container specific logs
-Wrong class found
-Variants
 
-IncompatibleClassChangeError
-AbstractMethodError
-NoSuch(Method|Field)Error
-ClassCastException, IllegalAccessError
-Helpful
 
--verbose:class
-ClassLoader.getResource() javap -private MyClass
-More than one class found
-Variants
+**Class Loader Problems and solution**
+- **NoClassDefFoundError** - Thrown if the Java Virtual Machine or a ClassLoader instance tries to load in the definition of a class (as part of a normal method call or as part of creating a new instance using the new expression) and no definition of the class could be found. The searched-for class definition existed when the currently executing class was compiled, but the definition can no longer be found.
 
-LinkageError (class loading constraints violated)
-ClassCastException, IllegalAccessError
-Helpful
+To figure out where the resources are loaded from is to use **jconsole** utility to attach to the container JVM process in order to inspect the class path.
 
--verbose:class
-ClassLoader.getResource()
+- **NoSuchMethodError** - Thrown if an application tries to call a specified method of a class (either static or instance), and that class no longer has a definition of that method. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed.
+
+We can use javap utility to decompile the class – then we can see if the required method actually exists or not. javap -private {fully qualified path}/HelloWorldService.class 
+
+- **LinkageError** - Subclasses of LinkageError indicate that a class has some dependency on another class; however, the latter class has incompatibly changed after the compilation of the former class.
+
+- **IllegalAccessError** - Thrown if an application attempts to access or modify a field, or to call a method that it does not have access to. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed.
