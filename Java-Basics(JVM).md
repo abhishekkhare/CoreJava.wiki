@@ -34,7 +34,32 @@ When a class loader is requested for class load, it checks whether or not the cl
 
 * **User-defined class loader:** This is a class loader that an application user directly creates on the code.
 
+
+- [CL1](https://zeroturnaround.com/rebellabs/rebel-labs-tutorial-do-you-really-get-classloaders/2/)
+- [CL2](https://zeroturnaround.com/rebellabs/rebel-labs-tutorial-do-you-really-get-classloaders/6/)
+- A common reason for same classes present in more than one classloader is when different versions of the same library is bundled in different places–e.g. the application server and the web application. This typically happens with de facto standard libraries like log4j or hibernate. In that case the solution is either unbundling the library from the web application or taking painstaking care to avoid using the classes from the parent classloader.
+
+- ClassNotFoundException is an exception that occurs when you try to load a class at run time using Class.forName() or loadClass() methods and mentioned classes are not found in the classpath.
+
+- NoClassDefFoundError is an error that occurs when a particular class is present at compile time, but was missing at run time.
+
+
+
+**Class Loader Problems and solution**
+- **NoClassDefFoundError** - Thrown if the Java Virtual Machine or a ClassLoader instance tries to load in the definition of a class (as part of a normal method call or as part of creating a new instance using the new expression) and no definition of the class could be found. The searched-for class definition existed when the currently executing class was compiled, but the definition can no longer be found.
+
+To figure out where the resources are loaded from is to use **jconsole** utility to attach to the container JVM process in order to inspect the class path.
+
+- **NoSuchMethodError** - Thrown if an application tries to call a specified method of a class (either static or instance), and that class no longer has a definition of that method. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed.
+
+We can use javap utility to decompile the class – then we can see if the required method actually exists or not. javap -private {fully qualified path}/HelloWorldService.class 
+
+- **LinkageError** - Subclasses of LinkageError indicate that a class has some dependency on another class; however, the latter class has incompatibly changed after the compilation of the former class.
+
+- **IllegalAccessError** - Thrown if an application attempts to access or modify a field, or to call a method that it does not have access to. Normally, this error is caught by the compiler; this error can only occur at run time if the definition of a class has incompatibly changed.
+
 ## Runtime Data Areas
+
 ![](http://www.cubrid.org/files/attach/images/220547/468/290/runtime-data-access-configuration.png)
 
 Runtime Data Areas are the memory areas assigned when the JVM program runs on the OS. The runtime data areas can be divided into 6 areas. Of the six, one PC Register, JVM Stack, and Native Method Stack are created for one thread. Heap, Method Area, and Runtime Constant Pool are shared by all threads.
