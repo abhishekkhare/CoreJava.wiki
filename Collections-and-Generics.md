@@ -47,6 +47,38 @@ All keys inserted into a sorted map must implement the Comparable interface (or 
 - TreeMap - A Red-Black tree based NavigableMap implementation. The map is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used. This implementation provides guaranteed log(n) time cost for the containsKey, get, put and remove operations.
 - Hashtable - This class implements a hash table, which maps keys to values. Any non-null object can be used as a key or as a value. To successfully store and retrieve objects from a hashtable, the objects used as keys must implement the hashCode method and the equals method.
 
+- **Hashing Techniques**
+
+- Linear Probing
+
+When there is a collision open addressing schemes find another place in the hash table where the record can be
+placed The simplest open addressing scheme is linear probing
+
+• If a collision occurs when inserting data, place the record in the next empty slot
+
+• Do a sequential search of the table, until an slot is found
+
+• If we reach the end of the table, continue the search at the start. The table "wraps around".
+
+
+Primary clustering occurs when a lot of keys hash to the same, or near address Secondary clustering happens when our collision resolution scheme tends to try to put several records that have collided in the same address
+
+• Some primary clustering is difficult to avoid, since the keys are rarely random
+
+• But linear probing makes the situation much worse, by putting records that have collided all into the same small part of the file
+
+• There is a "domino effect" where one collision can lead to clustering, which leads to further collisions, further clustering and so forth
+
+- Double Hashing
+
+The main problem with linear probing is the large
+number of collisions that result from secondary
+clustering
+Double hashing schemes reduce secondary clustering, by placing a record which collides with another in some
+distant part of the file. The location to place the record is a function of the key, not of the location we tried to place it the first time (as with linear probing) Hopefully, differences in the key will make a second collision very unlikely
+
+- Dynamic Hashing - https://www.tutorialspoint.com/dbms/dbms_hashing.htm
+
 <u>***Notes***</u>
 The iterators returned by this class's iterator and listIterator methods are **fail-fast**: if the list is structurally modified at any time after the iterator is created, in any way except through the Iterator's own remove or add methods, the iterator will throw a ConcurrentModificationException. Thus, in the face of concurrent modification, the iterator fails quickly and cleanly, rather than risking arbitrary, non-deterministic behavior at an undetermined time in the future.
 Note that the fail-fast behavior of an iterator cannot be guaranteed as it is, generally speaking, impossible to make any hard guarantees in the presence of unsynchronized concurrent modification. Fail-fast iterators throw ConcurrentModificationException on a best-effort basis. Therefore, it would be wrong to write a program that depended on this exception for its correctness: the fail-fast behavior of iterators should be used only to detect bugs.
