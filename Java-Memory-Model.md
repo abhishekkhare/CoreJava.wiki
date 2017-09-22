@@ -1,4 +1,4 @@
-![](http://cdn.journaldev.com/wp-content/uploads/2014/05/Java-Memory-Model.png)
+![](https://cdn.journaldev.com/wp-content/uploads/2014/05/Java-Memory-Model.png)
 
 * As you can see in the above image, JVM memory is divided into separate parts. At broad level, JVM Heap memory is physically divided into two parts – **Young Generation** and **Old Generation**.
 * Young generation is the place where all the new objects are created. When young generation is filled, garbage collection is performed. This garbage collection is called Minor GC. Young Generation is divided into three parts – **Eden Memory and two Survivor Memory spaces**.
