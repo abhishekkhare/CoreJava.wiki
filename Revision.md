@@ -1,5 +1,4 @@
-- Search
-- Sort
+- Search |
 - stacks/queues
 - linkedList
 - tree
@@ -8,3 +7,4 @@
 - Collections
 - SQL
 - Java 8
+- Sort
