@@ -1,5 +1,5 @@
 - Search |
-- stacks/queues
+- stacks/queues |
 - linkedList
 - tree
 - design Pattern
